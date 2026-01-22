@@ -28,3 +28,29 @@ class Library:
             raise ValueError(f"Book ID '{book_id}' not found")
         
         self.books[book_id]['borrowed'] = False
+
+    def generate_report(self):
+        report = "=" * 70 + "\n"
+        report += "LIBRARY BOOK MANAGEMENT SYSTEM - STATUS REPORT\n"
+        report += "=" * 70 + "\n"
+        report += f"{'Book ID':<12} {'Title':<25} {'Author':<20} {'Status':<12}\n"
+        report += "-" * 70 + "\n"
+        
+        if not self.books:
+            report += "No books in the library.\n"
+        else:
+            for book_id, info in sorted(self.books.items()):
+                status = "Borrowed" if info['borrowed'] else "Available"
+                report += f"{book_id:<12} {info['title']:<25} {info['author']:<20} {status:<12}\n"
+        
+        report += "=" * 70 + "\n"
+        return report
+    
+    def get_book_count(self):
+        return len(self.books)
+    
+    def get_available_count(self):
+        return sum(1 for book in self.books.values() if not book['borrowed'])
+    
+    def get_borrowed_count(self):
+        return sum(1 for book in self.books.values() if book['borrowed'])

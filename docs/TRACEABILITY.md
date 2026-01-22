@@ -70,3 +70,52 @@ OK
 saurabhsati@Saurabhs-MacBook-Air library-se % 
 ```
 
+## Sprint 3: Library Reports (Tag: v0.3)
+
+| User Story ID | User Story | Code Implementation | Test Case(s) | Git Tag |
+|---------------|------------|---------------------|--------------|---------|
+| US-006 | View Library Status Report | `library.py::Library.generate_report()` | `test_library.py::TestSprint3::test_report_contains_header` | v0.3 |
+| US-007 | Track Library Statistics | `library.py::Library.get_book_count()` | `test_library.py::TestAdditionalFeatures::test_get_book_count` | v0.3 |
+
+**Sprint 3 Summary:**
+- Features Delivered: Library status report and statistics
+- Tests Written: 8 test cases
+- Branch: feature/sprint-3
+- Release Tag: v0.3
+
+## Overall Summary
+
+| Sprint | User Stories | Code Functions | Test Cases | Git Tag | Status |
+|--------|--------------|----------------|------------|---------|--------|
+| Sprint-1 | 2 | 2 | 3 | v0.1 | ✅ Complete |
+| Sprint-2 | 3 | 2 | 6 | v0.2 | ✅ Complete |
+| Sprint-3 | 2 | 4 | 8 | v0.3 | ✅ Complete |
+| **Total** | **7** | **8** | **17** | **3** | ✅ **Complete** |
+
+# on testing the feature on terminal 
+```
+saurabhsati@Saurabhs-MacBook-Air library-se % python3 -m unittest discover -s tests -p "test_*.py" -v
+test_get_available_count (test_library.TestAdditionalFeatures.test_get_available_count) ... ok
+test_get_book_count (test_library.TestAdditionalFeatures.test_get_book_count) ... ok
+test_get_borrowed_count (test_library.TestAdditionalFeatures.test_get_borrowed_count) ... ok
+test_add_book_success (test_library.TestSprint1.test_add_book_success) ... ok
+test_add_duplicate_book_raises_error (test_library.TestSprint1.test_add_duplicate_book_raises_error) ... ok
+test_add_multiple_books (test_library.TestSprint1.test_add_multiple_books) ... ok
+test_borrow_available_book (test_library.TestSprint2.test_borrow_available_book) ... ok
+test_borrow_nonexistent_book_raises_error (test_library.TestSprint2.test_borrow_nonexistent_book_raises_error) ... ok
+test_borrow_unavailable_book_raises_error (test_library.TestSprint2.test_borrow_unavailable_book_raises_error) ... ok
+test_multiple_borrow_return_cycle (test_library.TestSprint2.test_multiple_borrow_return_cycle) ... ok
+test_return_book_updates_status (test_library.TestSprint2.test_return_book_updates_status) ... ok
+test_return_nonexistent_book_raises_error (test_library.TestSprint2.test_return_nonexistent_book_raises_error) ... ok
+test_report_contains_book_entries (test_library.TestSprint3.test_report_contains_book_entries) ... ok
+test_report_contains_header (test_library.TestSprint3.test_report_contains_header) ... ok
+test_report_shows_borrowed_status (test_library.TestSprint3.test_report_shows_borrowed_status) ... ok
+test_report_with_empty_library (test_library.TestSprint3.test_report_with_empty_library) ... ok
+test_report_with_multiple_books (test_library.TestSprint3.test_report_with_multiple_books) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK
+saurabhsati@Saurabhs-MacBook-Air library-se % 
+```
