@@ -13,3 +13,18 @@ class Library:
             'borrowed': False
         }
         
+
+    def borrow_book(self, book_id):
+        if book_id not in self.books:
+            raise ValueError(f"Book ID '{book_id}' not found")
+        
+        if self.books[book_id]['borrowed']:
+            raise ValueError(f"Book ID '{book_id}' is already borrowed")
+        
+        self.books[book_id]['borrowed'] = True
+    
+    def return_book(self, book_id):
+        if book_id not in self.books:
+            raise ValueError(f"Book ID '{book_id}' not found")
+        
+        self.books[book_id]['borrowed'] = False
